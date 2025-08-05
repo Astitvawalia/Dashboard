@@ -17,7 +17,10 @@ import {
   RotateCcw,
   Download,
   ShieldCheck,
-  Server
+  Server,
+  Tag,
+  Megaphone,
+  Radio
 } from "lucide-react";
 
 interface MainContentProps {
@@ -393,6 +396,322 @@ export default function MainContent({ activeContent, isLoading }: MainContentPro
     </div>
   );
 
+  const renderBecomeAffiliateContent = () => (
+    <div data-testid="content-become-affiliate">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Become an Affiliate</h1>
+        <p className="text-gray-600">Join our affiliate program and earn commissions by promoting our platform.</p>
+      </div>
+      
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <h3 className="font-semibold text-gray-900 mb-4">Commission Structure</h3>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                <span className="font-medium">Tier 1 (0-10 referrals)</span>
+                <span className="text-green-600 font-bold">15%</span>
+              </div>
+              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                <span className="font-medium">Tier 2 (11-25 referrals)</span>
+                <span className="text-blue-600 font-bold">20%</span>
+              </div>
+              <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                <span className="font-medium">Tier 3 (26+ referrals)</span>
+                <span className="text-purple-600 font-bold">25%</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <h3 className="font-semibold text-gray-900 mb-4">Affiliate Benefits</h3>
+            <div className="space-y-3">
+              <div className="flex items-start space-x-3">
+                <CheckCircle className="text-green-500 mt-1 h-5 w-5" />
+                <div>
+                  <div className="font-medium">Monthly Payouts</div>
+                  <div className="text-sm text-gray-500">Get paid every month via PayPal or bank transfer</div>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3">
+                <CheckCircle className="text-green-500 mt-1 h-5 w-5" />
+                <div>
+                  <div className="font-medium">Marketing Materials</div>
+                  <div className="text-sm text-gray-500">Access to banners, videos, and promotional content</div>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3">
+                <CheckCircle className="text-green-500 mt-1 h-5 w-5" />
+                <div>
+                  <div className="font-medium">Real-time Analytics</div>
+                  <div className="text-sm text-gray-500">Track your referrals and earnings in real-time</div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+      
+      <Card className="shadow-sm">
+        <CardContent className="p-6">
+          <h3 className="font-semibold text-gray-900 mb-4">Get Started</h3>
+          <p className="text-gray-600 mb-6">Ready to start earning? Apply to our affiliate program today and begin promoting our platform.</p>
+          <Button className="bg-primary text-white hover:bg-primary/90">
+            Apply for Affiliate Program
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderWhitelabeledContent = () => (
+    <div data-testid="content-whitelabeled-solutions">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Whitelabeled Solutions</h1>
+        <p className="text-gray-600">Customize our platform with your branding and offer it to your customers.</p>
+      </div>
+      
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <div className="w-12 h-12 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mb-4">
+              <Tag className="text-primary h-6 w-6" />
+            </div>
+            <h3 className="font-semibold text-gray-900 mb-2">Custom Branding</h3>
+            <p className="text-gray-600 text-sm">Apply your logo, colors, and branding across the entire platform.</p>
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <div className="w-12 h-12 bg-accent bg-opacity-10 rounded-lg flex items-center justify-center mb-4">
+              <Shield className="text-accent h-6 w-6" />
+            </div>
+            <h3 className="font-semibold text-gray-900 mb-2">Dedicated Infrastructure</h3>
+            <p className="text-gray-600 text-sm">Get your own dedicated servers and database instances.</p>
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <div className="w-12 h-12 bg-warning bg-opacity-10 rounded-lg flex items-center justify-center mb-4">
+              <Users className="text-warning h-6 w-6" />
+            </div>
+            <h3 className="font-semibold text-gray-900 mb-2">Multi-tenant Support</h3>
+            <p className="text-gray-600 text-sm">Manage multiple clients with isolated environments.</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card className="shadow-sm">
+        <CardContent className="p-6">
+          <h3 className="font-semibold text-gray-900 mb-4">Pricing Plans</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="border border-gray-200 rounded-lg p-6">
+              <h4 className="font-semibold text-lg mb-2">Standard White Label</h4>
+              <div className="text-3xl font-bold text-gray-900 mb-4">$999<span className="text-sm font-normal text-gray-500">/month</span></div>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li>• Custom branding and domain</li>
+                <li>• Up to 1,000 users</li>
+                <li>• Basic customization</li>
+                <li>• Email support</li>
+              </ul>
+            </div>
+            <div className="border border-primary rounded-lg p-6 bg-primary bg-opacity-5">
+              <h4 className="font-semibold text-lg mb-2">Enterprise White Label</h4>
+              <div className="text-3xl font-bold text-gray-900 mb-4">$2,999<span className="text-sm font-normal text-gray-500">/month</span></div>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li>• Everything in Standard</li>
+                <li>• Unlimited users</li>
+                <li>• Advanced customization</li>
+                <li>• Dedicated support</li>
+                <li>• Custom integrations</li>
+              </ul>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderAdCampaignContent = () => (
+    <div data-testid="content-ad-campaign">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Ad Campaign Management</h1>
+        <p className="text-gray-600">Create, manage, and optimize your advertising campaigns across multiple platforms.</p>
+      </div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-2">
+              <Megaphone className="text-primary h-8 w-8" />
+              <span className="text-sm text-green-600 font-medium">↗ 15%</span>
+            </div>
+            <div className="text-2xl font-bold text-gray-900">847</div>
+            <div className="text-sm text-gray-500">Active Campaigns</div>
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-2">
+              <Users className="text-accent h-8 w-8" />
+              <span className="text-sm text-green-600 font-medium">↗ 22%</span>
+            </div>
+            <div className="text-2xl font-bold text-gray-900">2.4M</div>
+            <div className="text-sm text-gray-500">Impressions</div>
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-2">
+              <TrendingUp className="text-warning h-8 w-8" />
+              <span className="text-sm text-green-600 font-medium">↗ 8%</span>
+            </div>
+            <div className="text-2xl font-bold text-gray-900">3.2%</div>
+            <div className="text-sm text-gray-500">Click Rate</div>
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-2">
+              <DollarSign className="text-primary h-8 w-8" />
+              <span className="text-sm text-red-600 font-medium">↘ 5%</span>
+            </div>
+            <div className="text-2xl font-bold text-gray-900">$1.24</div>
+            <div className="text-sm text-gray-500">Cost per Click</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card className="shadow-sm">
+        <CardContent className="p-6">
+          <h3 className="font-semibold text-gray-900 mb-4">Campaign Actions</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Button variant="outline" className="flex items-center justify-center p-4 h-auto">
+              <Plus className="mr-2 h-5 w-5 text-primary" />
+              <div className="text-left">
+                <div className="font-medium">Create Campaign</div>
+                <div className="text-sm text-gray-500">Launch new ad campaign</div>
+              </div>
+            </Button>
+            
+            <Button variant="outline" className="flex items-center justify-center p-4 h-auto">
+              <BarChart3 className="mr-2 h-5 w-5 text-accent" />
+              <div className="text-left">
+                <div className="font-medium">Analytics</div>
+                <div className="text-sm text-gray-500">View detailed reports</div>
+              </div>
+            </Button>
+            
+            <Button variant="outline" className="flex items-center justify-center p-4 h-auto">
+              <Wrench className="mr-2 h-5 w-5 text-warning" />
+              <div className="text-left">
+                <div className="font-medium">Optimize</div>
+                <div className="text-sm text-gray-500">Auto-optimize campaigns</div>
+              </div>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const renderBroadcastingContent = () => (
+    <div data-testid="content-broadcasting">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Broadcasting Services</h1>
+        <p className="text-gray-600">Manage live streams, scheduled broadcasts, and content distribution.</p>
+      </div>
+      
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <h3 className="font-semibold text-gray-900 mb-4 flex items-center">
+              <Radio className="mr-2 text-primary h-5 w-5" />
+              Live Streams
+            </h3>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between p-3 bg-red-50 border border-red-200 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                  <div>
+                    <div className="font-medium text-gray-900">Main Event Stream</div>
+                    <div className="text-sm text-gray-500">1,247 viewers</div>
+                  </div>
+                </div>
+                <span className="text-sm text-red-700 font-medium">LIVE</span>
+              </div>
+              
+              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
+                  <div>
+                    <div className="font-medium text-gray-900">Secondary Stream</div>
+                    <div className="text-sm text-gray-500">Scheduled for 3:00 PM</div>
+                  </div>
+                </div>
+                <span className="text-sm text-gray-600 font-medium">OFFLINE</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <h3 className="font-semibold text-gray-900 mb-4">Broadcast Settings</h3>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-sm font-medium">Quality</span>
+                <span className="text-sm text-gray-600">1080p 60fps</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-sm font-medium">Bitrate</span>
+                <span className="text-sm text-gray-600">6000 kbps</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-sm font-medium">Platform</span>
+                <span className="text-sm text-gray-600">Multi-platform</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-sm font-medium">Recording</span>
+                <span className="text-sm text-green-600">Enabled</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card className="shadow-sm">
+        <CardContent className="p-6">
+          <h3 className="font-semibold text-gray-900 mb-4">Broadcast Controls</h3>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <Button className="bg-red-600 text-white hover:bg-red-700">
+              Start Live Stream
+            </Button>
+            
+            <Button variant="outline">
+              Schedule Broadcast
+            </Button>
+            
+            <Button variant="outline">
+              Upload Content
+            </Button>
+            
+            <Button variant="outline">
+              View Analytics
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
   const getContent = () => {
     switch (activeContent) {
       case "about":
@@ -401,8 +720,16 @@ export default function MainContent({ activeContent, isLoading }: MainContentPro
         return renderTechnicalContent();
       case "business":
         return renderBusinessContent();
+      case "become-affiliate":
+        return renderBecomeAffiliateContent();
+      case "whitelabeled-solutions":
+        return renderWhitelabeledContent();
       case "service":
         return renderServiceContent();
+      case "ad-campaign":
+        return renderAdCampaignContent();
+      case "broadcasting":
+        return renderBroadcastingContent();
       default:
         return renderAboutContent();
     }

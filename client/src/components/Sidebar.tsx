@@ -1,4 +1,4 @@
-import { Info, Wrench, Briefcase, Server, Plus, Download } from "lucide-react";
+import { Info, Wrench, Briefcase, Server, Plus, Download, Users, Tag, Megaphone, Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface SidebarProps {
@@ -11,8 +11,24 @@ interface SidebarProps {
 const sidebarItems = [
   { id: "about", label: "About", icon: Info },
   { id: "technical", label: "Technical", icon: Wrench },
-  { id: "business", label: "Business", icon: Briefcase },
-  { id: "service", label: "Service", icon: Server },
+  { 
+    id: "business", 
+    label: "Business", 
+    icon: Briefcase,
+    children: [
+      { id: "become-affiliate", label: "Become a Affiliate", icon: Users },
+      { id: "whitelabeled-solutions", label: "Whitelabeled Solutions", icon: Tag }
+    ]
+  },
+  { 
+    id: "service", 
+    label: "Service", 
+    icon: Server,
+    children: [
+      { id: "ad-campaign", label: "Ad Campaign", icon: Megaphone },
+      { id: "broadcasting", label: "Broadcasting", icon: Radio }
+    ]
+  },
 ];
 
 export default function Sidebar({ activeContent, onContentChange, isOpen, onClose }: SidebarProps) {
@@ -40,16 +56,38 @@ export default function Sidebar({ activeContent, onContentChange, isOpen, onClos
           <nav className="space-y-2">
             {sidebarItems.map((item) => {
               const IconComponent = item.icon;
+              const hasChildren = item.children && item.children.length > 0;
+              
               return (
-                <button
-                  key={item.id}
-                  onClick={() => onContentChange(item.id)}
-                  className={`sidebar-link w-full ${activeContent === item.id ? 'active' : ''}`}
-                  data-testid={`sidebar-${item.id}`}
-                >
-                  <IconComponent className="w-5 h-5" />
-                  <span>{item.label}</span>
-                </button>
+                <div key={item.id}>
+                  <button
+                    onClick={() => onContentChange(item.id)}
+                    className={`sidebar-link w-full ${activeContent === item.id ? 'active' : ''}`}
+                    data-testid={`sidebar-${item.id}`}
+                  >
+                    <IconComponent className="w-5 h-5" />
+                    <span>{item.label}</span>
+                  </button>
+                  
+                  {hasChildren && (
+                    <div className="ml-6 mt-2 space-y-1">
+                      {item.children.map((child) => {
+                        const ChildIconComponent = child.icon;
+                        return (
+                          <button
+                            key={child.id}
+                            onClick={() => onContentChange(child.id)}
+                            className={`sidebar-link w-full text-sm ${activeContent === child.id ? 'active' : ''}`}
+                            data-testid={`sidebar-${child.id}`}
+                          >
+                            <ChildIconComponent className="w-4 h-4" />
+                            <span>{child.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </nav>
